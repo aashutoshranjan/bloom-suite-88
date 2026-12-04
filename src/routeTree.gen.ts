@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as InternshipRouteImport } from './routes/internship'
+import { Route as InternshipProgramsRouteImport } from './routes/internship-programs'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as PaymentRouteImport } from './routes/payment'
 import { Route as PaymentPageRouteImport } from './routes/payment-page'
@@ -38,6 +39,11 @@ const ContactRoute = ContactRouteImport.update({
 const InternshipRoute = InternshipRouteImport.update({
   id: '/internship',
   path: '/internship',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipProgramsRoute = InternshipProgramsRouteImport.update({
+  id: '/internship-programs',
+  path: '/internship-programs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembershipRoute = MembershipRouteImport.update({
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
+  '/internship-programs': typeof InternshipProgramsRoute
   '/membership': typeof MembershipRoute
   '/payment': typeof PaymentRoute
   '/payment-page': typeof PaymentPageRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
+  '/internship-programs': typeof InternshipProgramsRoute
   '/membership': typeof MembershipRoute
   '/payment': typeof PaymentRoute
   '/payment-page': typeof PaymentPageRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/internship': typeof InternshipRoute
+  '/internship-programs': typeof InternshipProgramsRoute
   '/membership': typeof MembershipRoute
   '/payment': typeof PaymentRoute
   '/payment-page': typeof PaymentPageRoute
@@ -115,6 +124,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/internship'
+    | '/internship-programs'
     | '/membership'
     | '/payment'
     | '/payment-page'
@@ -127,6 +137,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/internship'
+    | '/internship-programs'
     | '/membership'
     | '/payment'
     | '/payment-page'
@@ -139,6 +150,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/internship'
+    | '/internship-programs'
     | '/membership'
     | '/payment'
     | '/payment-page'
@@ -152,6 +164,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   InternshipRoute: typeof InternshipRoute
+  InternshipProgramsRoute: typeof InternshipProgramsRoute
   MembershipRoute: typeof MembershipRoute
   PaymentRoute: typeof PaymentRoute
   PaymentPageRoute: typeof PaymentPageRoute
@@ -188,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/internship'
       fullPath: '/internship'
       preLoaderRoute: typeof InternshipRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internship-programs': {
+      id: '/internship-programs'
+      path: '/internship-programs'
+      fullPath: '/internship-programs'
+      preLoaderRoute: typeof InternshipProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/membership': {
@@ -240,6 +260,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   InternshipRoute: InternshipRoute,
+  InternshipProgramsRoute: InternshipProgramsRoute,
   MembershipRoute: MembershipRoute,
   PaymentRoute: PaymentRoute,
   PaymentPageRoute: PaymentPageRoute,

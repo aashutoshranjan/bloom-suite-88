@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -156,14 +157,18 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const isStandaloneProgramsPage = useRouterState({
+    select: (state) => state.location.pathname === "/internship-programs",
+  });
+
   return (
     <QueryClientProvider client={queryClient}>
-      <AnnouncementBanner />
-      <Header />
-      <main id="main" className="min-h-[60dvh]">
+      {!isStandaloneProgramsPage && <AnnouncementBanner />}
+      {!isStandaloneProgramsPage && <Header />}
+      <main id="main" className={isStandaloneProgramsPage ? "min-h-dvh" : "min-h-[60dvh]"}>
         <Outlet />
       </main>
-      <Footer />
+      {!isStandaloneProgramsPage && <Footer />}
       <Toaster richColors position="top-right" />
     </QueryClientProvider>
   );

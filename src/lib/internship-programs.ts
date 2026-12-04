@@ -12,19 +12,6 @@ export type InternshipProgramCategory = (typeof internshipProgramCategories)[num
 
 export const internshipProgramDurationOptions = ["1", "2", "3"] as const;
 
-export const internshipProgramEnrollmentSchema = z.object({
-  internship_domain: z.string().min(1, "Choose an internship program"),
-  full_name: z.string().trim().min(2, "Enter your full name").max(100),
-  email: z.string().trim().email("Enter a valid email address").max(255),
-  phone: z
-    .string()
-    .trim()
-    .regex(/^[+]?[0-9][0-9\s()-]{5,18}$/, "Enter a valid phone number"),
-  preferred_duration: z.enum(internshipProgramDurationOptions),
-});
-
-export type InternshipProgramEnrollment = z.infer<typeof internshipProgramEnrollmentSchema>;
-
 export interface InternshipProgram {
   title: string;
   category: InternshipProgramCategory;
@@ -77,3 +64,24 @@ export const internshipPrograms: readonly InternshipProgram[] = [
   { title: "Medical Research", category: "Healthcare & Medical", skills: ["Research methods", "Literature review", "Data interpretation"] },
   { title: "Medical Scribe", category: "Healthcare & Medical", skills: ["Clinical documentation", "Medical terminology", "Record accuracy"] },
 ];
+
+export const internshipProgramEnrollmentSchema = z.object({
+  internship_domain: z
+    .string()
+    .trim()
+    .min(1, "Choose an internship program")
+    .max(100)
+    .refine(
+      (domain) => internshipPrograms.some((program) => program.title === domain),
+      "Choose an available internship program",
+    ),
+  full_name: z.string().trim().min(2, "Enter your full name").max(100),
+  email: z.string().trim().email("Enter a valid email address").max(255),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+]?[0-9][0-9\s()-]{5,18}$/, "Enter a valid phone number"),
+  preferred_duration: z.enum(internshipProgramDurationOptions),
+});
+
+export type InternshipProgramEnrollment = z.infer<typeof internshipProgramEnrollmentSchema>;

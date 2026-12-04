@@ -4,3 +4,4 @@
 - Payment page changes are additive only — never modify or remove existing payment layout, form fields, styling, or gateway logic (user requirement).
 - Site self-hosts on a Node VPS (node-server Nitro preset, port 3005, PM2/Nginx); central company branding lives in `src/lib/company.ts`.
 - Public brand and QR images use root-relative files under `public/` so self-hosted deployments serve them consistently.
+- Standalone pages that must omit shared site chrome are selected by pathname in the root shell, because the shared announcement, header, and footer otherwise render on every route.
