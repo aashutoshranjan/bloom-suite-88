@@ -487,6 +487,7 @@ function InternshipProgramsPage() {
                     );
                     toast.success("Details saved. Continuing to payment.");
                     await navigate({ to: "/payment-page" });
+                    window.requestAnimationFrame(() => window.scrollTo(0, 0));
                   } catch (error) {
                     console.error("Saving internship enrollment failed:", error);
                     toast.error("We couldn't save your details. Please try again.");
